@@ -23,8 +23,8 @@ Eat_n_Talk/
 ## 🛠️ Technologies Used
 
 - HTML5
-- CSS3 (if used)
-- JavaScript (if used)
+- CSS3
+- JavaScript 
 
 ## 🚀 Getting Started
 
