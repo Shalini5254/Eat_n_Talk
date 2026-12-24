@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eat 'n Talk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Dancing+Script:wght@600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm late-night hangout, premium finish
+   IDEA: the restaurant itself — vines, Edison bulbs, gold leaf murals, a menu book you can turn
+   PICTURE: mascot on a glowing disc over the real dining room; a 3D menu book of the real pages
+   COLOUR and TYPE: deep plum, gold, chilli red, vine green; Abril Fatface + Dancing Script + Outfit
+   LAYOUT: loader, hero, strip, specials, menu book, combos, offers, gallery, story, enquiry, visit, footer */
+:root{color-scheme:dark;--bg:#1a0b26;--bg2:#22103a;--card:#2c1545;--line:#ffffff1a;--ink:#f6effa;--mute:#c9b8d8;--gold:#ffc83d;--gold2:#ff9f1c;--red:#e63946;--veg:#3fbf5a;--wa:#25d366}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+body.lock{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+.brand{font-family:'Abril Fatface',serif;letter-spacing:.5px}
+.script{font-family:'Dancing Script',cursive;color:var(--gold)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(60px,8vw,110px) 0;position:relative}
+h2{font:400 clamp(32px,5vw,52px)/1.05 'Abril Fatface',serif;text-wrap:balance}
+.kick{font:700 clamp(20px,2.4vw,26px) 'Dancing Script',cursive;color:var(--gold);display:block;margin-bottom:6px}
+.lead{color:var(--mute);max-width:60ch;margin-top:12px}
+.center{text-align:center}.center .lead{margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;font-weight:600;transition:transform .3s,box-shadow .3s,background .3s}
+.btn.pri{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#2a1200;box-shadow:0 10px 30px -8px #ffb02e99}
+.btn.pri:hover{transform:translateY(-3px);box-shadow:0 18px 40px -10px #ffb02ecc}
+.btn.ghost{border:1.5px solid #ffffff40;backdrop-filter:blur(6px)}.btn.ghost:hover{background:#ffffff14;border-color:var(--gold)}
+.btn.wa{background:var(--wa);color:#05340f;box-shadow:0 10px 30px -10px #25d36699}.btn.wa:hover{transform:translateY(-3px)}
+.wai{width:20px;height:20px;flex:none}
+
+/* loader */
+#loader{position:fixed;inset:0;z-index:200;background:radial-gradient(circle at 50% 45%,#3a1a5c,#12061c 70%);display:grid;place-items:center;transition:clip-path 1.1s cubic-bezier(.77,0,.18,1)}
+#loader.done{clip-path:circle(0% at 50% 50%)}
+.ld{text-align:center}
+.ld-ring{position:relative;width:170px;height:170px;margin:0 auto}
+.ld-ring img{position:absolute;inset:18px;width:134px;height:134px;border-radius:50%;object-fit:cover;animation:bob 1.6s ease-in-out infinite}
+.ld-ring svg{position:absolute;inset:0;animation:spin 2.4s linear infinite}
+.ld h1{font:400 40px 'Abril Fatface',serif;margin-top:22px;opacity:0;animation:up .8s .3s forwards}
+.ld p{opacity:0;animation:up .8s .6s forwards;font-size:22px}
+.bar{width:220px;height:4px;background:#ffffff1f;border-radius:4px;margin:22px auto 8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--red));transition:width .2s}
+#pct{font-size:13px;color:var(--mute)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* nav */
+nav{position:fixed;top:0;inset-inline:0;z-index:50;transition:background .4s,box-shadow .4s,padding .4s;padding:16px 0}
+nav.solid{background:#1a0b26e8;backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);padding:8px 0}
+.nv{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px}
+.logo img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.links{display:flex;gap:2px}
+.links a{padding:10px 13px;border-radius:999px;font-weight:500;color:var(--mute);transition:color .3s,background .3s}
+.links a:hover{color:var(--ink);background:#ffffff12}
+.navwa{min-height:44px;padding:0 18px;font-size:15px}
+.burger{display:none;width:44px;height:44px;border-radius:12px;background:#ffffff14}
+.burger span,.burger span::before,.burger span::after{display:block;width:20px;height:2px;background:var(--ink);margin:auto;position:relative}
+.burger span::before,.burger span::after{content:'';position:absolute}.burger span::before{top:-6px}.burger span::after{top:6px}
+
+/* hero */
+.hero{min-height:100svh;display:grid;align-items:center;position:relative;overflow:hidden;padding:110px 0 70px;isolation:isolate}
+.hero-bg{position:absolute;inset:-6%;z-index:-2;background:url(gal/g01.jpg) center/cover;filter:saturate(1.1);transform:scale(1.08);animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.18) translate(-2%,-1%)}}
+.hero::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#1a0b26f2 0%,#1a0b26d0 45%,#1a0b2680 100%),linear-gradient(0deg,var(--bg) 0%,transparent 30%)}
+.bulbs{position:absolute;top:0;inset-inline:0;height:140px;pointer-events:none}
+.bulb{position:absolute;top:0;width:2px;background:linear-gradient(#0000,#ffffff40)}
+.bulb::after{content:'';position:absolute;bottom:-16px;left:-7px;width:16px;height:20px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 50% 40%,#fff6d0,#ffb02e 60%,#ff8a0000);box-shadow:0 0 26px 8px #ffb02e77;animation:flick 3s infinite}
+.bulb{transform-origin:top;animation:sway 5s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(3deg)}}
+@keyframes flick{0%,100%,47%,53%{opacity:1}50%{opacity:.55}}
+.leaf{position:absolute;top:-40px;width:26px;pointer-events:none;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(80px,110vh) rotate(540deg)}}
+.hg{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.halal{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:#3fbf5a22;border:1px solid #3fbf5a66;color:#8ff0a2;font-size:14px;font-weight:500}
+.hero h1{font:400 clamp(50px,8vw,100px)/.98 'Abril Fatface',serif;margin:18px 0 6px}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(60px) rotate(4deg)}
+.go .hero h1 span{animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.shine{background:linear-gradient(100deg,var(--gold) 30%,#fff6d0 50%,var(--gold) 70%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 4s linear infinite}
+.go .hero h1 .shine{animation:rise .9s .5s cubic-bezier(.2,.8,.2,1) forwards,sh 4s 1.5s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.hero .script{font-size:clamp(26px,3.4vw,38px)}
+.hero .lead{font-size:18px;color:#e4d6ee}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.stats{display:flex;flex-wrap:wrap;gap:34px;margin-top:40px}
+.stats b{display:block;font:400 34px 'Abril Fatface',serif;color:var(--gold)}
+.stats span{font-size:14px;color:var(--mute)}
+.fade{opacity:0;transform:translateY(24px)}
+.go .fade{animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+.stage{position:relative;aspect-ratio:1;max-width:540px;margin-inline:auto;width:100%}
+.disc{position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffe17a,#ffb02e 55%,#d97706);box-shadow:0 0 0 14px #ffc83d22,0 0 0 32px #ffc83d10,0 40px 100px -20px #ff9f1c99;animation:glow 4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 20px #ffc83d2a,0 0 0 44px #ffc83d0c,0 40px 120px -10px #ff9f1cbb}}
+.disc img{position:absolute;inset:6%;width:88%;height:88%;border-radius:50%;object-fit:cover;box-shadow:0 0 0 6px #fff3}
+.orbit{position:absolute;inset:0;animation:spin 40s linear infinite}
+.dish{position:absolute;width:30%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:4px solid #ffffff2a;box-shadow:0 20px 40px -10px #000a;animation:spin 40s linear infinite reverse}
+.dish img{width:100%;height:100%;object-fit:cover}
+.d1{top:-2%;left:35%}.d2{top:50%;right:-4%}.d3{bottom:-2%;left:20%}.d4{top:30%;left:-6%}
+.tag{position:absolute;padding:10px 16px;border-radius:16px;background:#ffffffee;color:#2a1200;font-weight:600;font-size:14px;box-shadow:0 14px 30px -10px #000a;animation:bob 3s ease-in-out infinite;white-space:nowrap}
+.tag b{color:var(--red)}
+.t1{top:10%;right:0}.t2{bottom:12%;right:8%;animation-delay:1s}
+.scrolly{position:absolute;bottom:22px;left:50%;translate:-50%;width:26px;height:42px;border:2px solid #ffffff55;border-radius:14px}
+.scrolly::after{content:'';position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:drip 1.6s infinite}
+@keyframes drip{to{transform:translateY(14px);opacity:0}}
+
+.strip{background:linear-gradient(90deg,var(--gold),var(--gold2));color:#2a1200;overflow:hidden;transform:rotate(-1.5deg);margin:-14px -2vw 0;box-shadow:0 20px 40px -20px #000;position:relative;z-index:2}
+.track{display:flex;gap:40px;padding:16px 0;width:max-content;animation:slide 30s linear infinite;font:400 24px 'Abril Fatface',serif;white-space:nowrap}
+.track span::after{content:'✦';margin-left:40px;color:var(--red)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* specials */
+.sp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px;margin-top:40px}
+.spc{position:relative;border-radius:26px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.spc:hover{box-shadow:0 30px 60px -20px #000c,0 0 0 1px #ffc83d55}
+.spc .im{aspect-ratio:4/3;overflow:hidden}
+.spc .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.spc:hover .im img{transform:scale(1.08)}
+.spc .tx{padding:20px 22px 22px}
+.spc h3{font:400 24px 'Abril Fatface',serif}
+.spc p{color:var(--mute);font-size:15px;margin:4px 0 12px}
+.price{font-weight:700;font-size:22px;color:var(--gold);white-space:nowrap}
+.badge{position:absolute;top:14px;left:14px;padding:5px 12px;border-radius:999px;background:var(--red);color:#fff;font-size:12px;font-weight:600}
+
+/* menu book */
+.mb{background:radial-gradient(ellipse at 50% 30%,#3d1a62,var(--bg) 70%);overflow:hidden}
+.stagebook{perspective:2600px;display:flex;justify-content:center;padding:34px 0 26px;touch-action:pan-y;user-select:none}
+.book{position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.645,.045,.355,1)}
+.book::before{content:'';position:absolute;inset:auto 4% -26px;height:40px;background:radial-gradient(#000c,transparent 70%);filter:blur(6px);transform:translateZ(-1px)}
+.sheet{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.645,.045,.355,1);cursor:pointer}
+.single .sheet{left:0;width:100%;transition:transform 1.1s cubic-bezier(.645,.045,.355,1),opacity 0s}
+.sheet.flipped{transform:rotateY(-180deg)}
+.single .sheet.flipped{opacity:0;transition:transform 1.1s cubic-bezier(.645,.045,.355,1),opacity .25s .9s}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#2a1240;border-radius:3px 10px 10px 3px}
+.face img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.back{transform:rotateY(180deg);border-radius:10px 3px 3px 10px}
+.face::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0008 0%,#0000 7%,#0000 92%,#ffffff14 100%)}
+.back::after{background:linear-gradient(270deg,#0008 0%,#0000 7%)}
+.sheet.turning .face::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#0000,#fff3 50%,#0006);animation:gl 1.1s ease forwards}
+@keyframes gl{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
+.endp{width:100%;height:100%;display:grid;place-items:center;background:radial-gradient(circle,#3d1a62,#1a0b26);text-align:center}
+.endp img{width:46%;height:auto;border-radius:50%;margin:0 auto 12px;opacity:.9}
+.endp span{font:700 24px 'Dancing Script',cursive;color:var(--gold)}
+.bctl{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.rb{width:52px;height:52px;border-radius:50%;background:#ffffff14;border:1px solid var(--line);display:grid;place-items:center;transition:.3s}
+.rb:hover{background:var(--gold);color:#2a1200}.rb:disabled{opacity:.3;pointer-events:none}
+#pcount{min-width:150px;text-align:center;font-weight:600}
+#pcount small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.thumbs{display:flex;gap:10px;overflow-x:auto;padding:22px 4px 6px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.thumbs button{flex:none;width:64px;scroll-snap-align:center;border-radius:8px;overflow:hidden;border:2px solid transparent;opacity:.55;transition:.3s}
+.thumbs button.on{border-color:var(--gold);opacity:1;transform:translateY(-4px)}
+.thumbs img{width:100%;aspect-ratio:.72;object-fit:cover}
+.hint{font-size:14px;color:var(--mute);margin-top:6px}
+
+/* combos */
+.cb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px;margin-top:40px}
+.cbc{position:relative;padding:26px;border-radius:24px;background:linear-gradient(160deg,#3a1a5c,#24103a);border:1px solid var(--line);overflow:hidden;transition:transform .4s,border-color .4s;display:flex;flex-direction:column}
+.cbc::before{content:'';position:absolute;width:180px;height:180px;right:-60px;top:-60px;border-radius:50%;background:radial-gradient(#ffc83d33,transparent 70%);transition:transform .6s}
+.cbc:hover{transform:translateY(-6px);border-color:#ffc83d66}.cbc:hover::before{transform:scale(1.6)}
+.cbc h3{font:400 23px 'Abril Fatface',serif;display:flex;align-items:center;gap:10px}
+.cbc .price{font:400 30px 'Abril Fatface',serif;margin:6px 0 10px}
+.cbc ul{list-style:none;padding:0;color:var(--mute);font-size:15px;margin-bottom:16px;flex:1}
+.cbc li{padding:3px 0}.cbc li::before{content:'+ ';color:var(--gold)}
+.ask{display:inline-flex;align-items:center;gap:8px;color:#7ff0a6;font-weight:600;font-size:14px;min-height:40px}
+.ask:hover{color:#fff}
+.mk{flex:none;width:16px;height:16px;border:2px solid var(--red);border-radius:3px;display:grid;place-items:center}
+.mk::after{content:'';width:7px;height:7px;border-radius:50%;background:var(--red)}
+.mk.v{border-color:var(--veg)}.mk.v::after{background:var(--veg)}
+
+.off{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px}
+.ofc{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:10px;border-radius:30px;overflow:hidden;min-height:280px;padding:30px}
+.ofc.a{background:linear-gradient(135deg,#e63946,#9d1c3a)}.ofc.b{background:linear-gradient(135deg,#ffc83d,#ff8a00);color:#2a1200}
+.ofc h3{font:400 clamp(28px,3.4vw,40px)/1.05 'Abril Fatface',serif}
+.ofc .big{font:400 clamp(48px,6vw,72px)/1 'Abril Fatface',serif;margin:8px 0 14px}
+.ofc img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;box-shadow:0 30px 50px -20px #000a;animation:bob 4s ease-in-out infinite}
+
+/* gallery */
+.gal{columns:3 280px;column-gap:16px;margin-top:40px}
+.gi{position:relative;display:block;width:100%;margin-bottom:16px;break-inside:avoid;border-radius:20px;overflow:hidden;cursor:zoom-in}
+.gi img{width:100%;height:auto;transition:transform 1s cubic-bezier(.2,.8,.2,1),filter .6s;filter:saturate(.9) brightness(.9)}
+.gi:hover img{transform:scale(1.07);filter:saturate(1.1) brightness(1)}
+.gi figcaption{position:absolute;inset:auto 0 0;padding:40px 18px 16px;background:linear-gradient(transparent,#000c);font-weight:500;transform:translateY(100%);transition:transform .5s;text-align:start}
+.gi:hover figcaption,.gi:focus-visible figcaption{transform:none}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:150;background:#0c0414f2;backdrop-filter:blur(8px);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .4s}
+.lb.open{opacity:1;pointer-events:auto}
+.lb img{max-width:92vw;max-height:84vh;border-radius:14px;box-shadow:0 40px 80px #000;transform:scale(.92);transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.lb.open img{transform:none}
+.lb .x{position:absolute;top:16px;right:16px}
+.lb .pv{position:absolute;left:12px;top:50%;translate:0 -50%}.lb .nx{position:absolute;right:12px;top:50%;translate:0 -50%}
+.lb p{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:var(--mute);padding:0 70px}
+.x{width:48px;height:48px;border-radius:50%;background:#ffffff1a;font-size:26px;display:grid;place-items:center}
+
+/* story */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.photo{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 40px 80px -30px #000}
+.photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.15)}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.feat{padding:18px;border-radius:18px;background:#ffffff08;border:1px solid var(--line)}
+.feat b{display:block;font-size:17px;margin-bottom:2px}.feat span{color:var(--mute);font-size:14px}
+.ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#ffc83d22;color:var(--gold);margin-bottom:10px}
+
+/* enquiry */
+.enq{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;margin-top:40px;align-items:start}
+.vc{padding:28px;border-radius:26px;background:var(--card);border:1px solid var(--line)}
+.vc h3{font:400 24px 'Abril Fatface',serif;margin-bottom:14px}
+.wcard{display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;background:#25d36614;border:1px solid #25d36644;margin-bottom:12px;transition:.3s}
+.wcard:hover{background:#25d36626;transform:translateX(4px)}
+.wcard .wi{width:48px;height:48px;border-radius:50%;background:var(--wa);display:grid;place-items:center;flex:none;color:#05340f}
+.wcard b{display:block;font-size:18px}.wcard small{color:var(--mute)}
+.calls{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;color:var(--mute);font-size:15px}
+.calls a{color:var(--ink);font-weight:600}
+form{display:grid;gap:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+input,select,textarea{min-height:48px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:#ffffff0d;font-size:16px;color:var(--ink);width:100%}
+select option{background:#24103a}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px #ffc83d33}
+.note{font-size:13px;color:var(--mute)}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;margin-top:40px}
+.locs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.locs h4{color:var(--gold);font-weight:600;margin-bottom:8px}
+.locs ul{padding:0}.locs li{list-style:none;padding:7px 0;border-bottom:1px dashed var(--line);display:flex;align-items:center;gap:8px}
+.pin{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px #e6394633;animation:ping 2s infinite}
+@keyframes ping{50%{box-shadow:0 0 0 8px #e6394600}}
+.hrs{font:400 clamp(34px,4vw,44px) 'Abril Fatface',serif;color:var(--gold);line-height:1.1}
+.ln{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ln span{color:var(--mute)}.ln b{font-weight:600;white-space:nowrap}
+.apps{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.app{padding:10px 18px;border-radius:12px;font-weight:700}
+.sw{background:#fc8019;color:#fff}.zo{background:#e23744;color:#fff}
+
+footer{padding:50px 0 34px;border-top:1px solid var(--line);background:#12061c}
+.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
+.ft small{color:var(--mute)}
+
+.fab{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--wa);color:#05340f;display:grid;place-items:center;box-shadow:0 14px 30px -8px #000a;transform:scale(0);transition:transform .5s cubic-bezier(.2,1.6,.4,1)}
+.go .fab{transform:scale(1)}
+.fab::before{content:'';position:absolute;inset:0;border-radius:50%;background:var(--wa);animation:pulse 2s infinite;z-index:-1}
+@keyframes pulse{to{transform:scale(1.7);opacity:0}}
+.fab svg{width:30px;height:30px}
+.fab span{position:absolute;right:72px;white-space:nowrap;background:#fff;color:#1a0b26;padding:8px 14px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;translate:10px;transition:.3s;pointer-events:none}
+.fab:hover span{opacity:1;translate:0}
+
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+ .hg,.story,.visit,.enq{grid-template-columns:1fr}
+ .stage{max-width:400px}
+ .links{position:fixed;top:68px;inset-inline:12px;flex-direction:column;padding:12px;border-radius:20px;background:#1f0e30f7;border:1px solid var(--line);transform:translateY(-20px);opacity:0;pointer-events:none;transition:.35s}
+ .links.open{transform:none;opacity:1;pointer-events:auto}
+ .links a{padding:14px 18px}
+ .burger{display:block}
+}
+@media(max-width:600px){
+ .ofc{grid-template-columns:1fr;text-align:center}.ofc img{max-width:200px;margin:0 auto}
+ .feats,.locs,.two{grid-template-columns:1fr}
+ .logo span,.navwa em{display:none}.navwa{padding:0 14px}
+ .stats{gap:22px}
+ .t1,.t2{font-size:12px;padding:8px 12px}
+ .gal{columns:2;column-gap:10px}.gi{margin-bottom:10px;border-radius:14px}.gi figcaption{display:none}
+ .lb .pv,.lb .nx{top:auto;bottom:10px;translate:0}
+ .bctl{gap:8px}#pcount{min-width:0;flex:1;font-size:14px}.rb{width:46px;height:46px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.rv,.fade,.hero h1 span{opacity:1;transform:none}.leaf{display:none}}
+</style>
+</head>
+<body class="lock">
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+<symbol id="lf" viewBox="0 0 24 32"><path d="M12 1C4 8 2 18 12 31 22 18 20 8 12 1z" fill="#7fb24a"/><path d="M12 4v26M12 12l-4-3M12 17l5-4M12 22l-5-3" stroke="#d9f0a0" stroke-width="1" fill="none" opacity=".7"/></symbol>
+</defs></svg>
+
+<div id="loader" aria-label="Loading">
+ <div class="ld">
+  <div class="ld-ring">
+   <svg viewBox="0 0 170 170"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ffc83d"/><stop offset="1" stop-color="#e63946"/></linearGradient></defs><circle cx="85" cy="85" r="80" fill="none" stroke="#ffffff1a" stroke-width="4"/><circle cx="85" cy="85" r="80" fill="none" stroke="url(#g)" stroke-width="4" stroke-linecap="round" stroke-dasharray="180 400"/></svg>
+   <img src="img/logo.jpg" alt="Eat 'n Talk mascot">
+  </div>
+  <h1>Eat 'n Talk</h1>
+  <p class="script">Daily Fresh Fried Chicken</p>
+  <div class="bar"><i id="bar"></i></div>
+  <div id="pct">Firing up the fryers… 0%</div>
+ </div>
+</div>
+
+<nav id="nav">
+ <div class="wrap nv">
+  <a href="#top" class="logo brand"><img src="img/logo.jpg" alt=""><span>Eat 'n Talk</span></a>
+  <div class="links" id="links">
+   <a href="#specials">Specials</a><a href="#menu">Menu</a><a href="#combos">Combos</a><a href="#gallery">Gallery</a><a href="#enquiry">Enquiry</a><a href="#visit">Visit</a>
+  </div>
+  <div style="display:flex;gap:8px">
+   <a class="btn wa navwa" id="navwa" href="#" target="_blank" rel="noopener"><svg class="wai"><use href="#wa"/></svg><em style="font-style:normal">WhatsApp</em></a>
+   <button class="burger" id="burger" aria-label="Menu"><span></span></button>
+  </div>
+ </div>
+</nav>
+
+<header class="hero" id="top">
+ <div class="hero-bg"></div>
+ <div class="bulbs" id="bulbs"></div>
+ <div id="leaves"></div>
+ <div class="wrap hg">
+  <div>
+   <span class="halal fade" style="animation-delay:.1s">● 100% Halal · Veg &amp; Non-veg</span>
+   <h1><span style="animation-delay:.2s">Eat.</span> <span style="animation-delay:.35s">Talk.</span><br><span class="shine">Repeat.</span></h1>
+   <p class="script fade" style="animation-delay:.7s">Daily fresh fried chicken</p>
+   <p class="lead fade" style="animation-delay:.85s">Crispy buckets, Korean wings, smoky Al-Faham, authentic biryani and melting kunafa, served under hanging vines and warm Edison lights.</p>
+   <div class="cta fade" style="animation-delay:1s">
+    <a href="#menu" class="btn pri">Open the menu book →</a>
+    <a href="#gallery" class="btn ghost">See inside</a>
+   </div>
+   <div class="stats fade" style="animation-delay:1.15s">
+    <div><b data-n="100" data-s="+">0</b><span>dishes &amp; drinks</span></div>
+    <div><b data-n="7">0</b><span>outlets in 2 states</span></div>
+    <div><b>11–11</b><span>open daily</span></div>
+   </div>
+  </div>
+  <div class="stage fade" style="animation-delay:.4s">
+   <div class="disc"><img src="img/logo.jpg" alt="Eat 'n Talk chicken mascot"></div>
+   <div class="orbit">
+    <div class="dish d1"><img src="img/bucket.jpg" alt="Fried chicken bucket"></div>
+    <div class="dish d2"><img src="img/biryani.jpg" alt="Chicken biryani"></div>
+    <div class="dish d3"><img src="img/wings.jpg" alt="Korean wings"></div>
+    <div class="dish d4"><img src="img/kunafa.jpg" alt="Kunafa"></div>
+   </div>
+   <div class="tag t1">Biryani from <b>₹99</b></div>
+   <div class="tag t2">10 pc box <b>₹349</b></div>
+  </div>
+ </div>
+ <a href="#specials" class="scrolly" aria-label="Scroll down"></a>
+</header>
+
+<div class="strip"><div class="track" id="track"></div></div>
+
+<section class="band" id="specials">
+ <div class="wrap">
+  <div class="rv"><span class="kick">New on the menu, made for you</span><h2>House favourites</h2><p class="lead">The plates our regulars keep coming back for.</p></div>
+  <div class="sp" id="sp"></div>
+ </div>
+</section>
+
+<section class="band mb" id="menu">
+ <div class="wrap">
+  <div class="rv center"><span class="kick">Turn the pages</span><h2>Our menu book</h2><p class="lead">Swipe, tap a page edge or use the arrows to flip through the full in-store menu. Tap the magnifier to read a page up close.</p></div>
+  <div class="stagebook" id="stagebook"><div class="book" id="book"></div></div>
+  <div class="bctl">
+   <button class="rb" id="bprev" aria-label="Previous page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m15 18-6-6 6-6"/></svg></button>
+   <div id="pcount">Cover</div>
+   <button class="rb" id="bnext" aria-label="Next page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 18 6-6-6-6"/></svg></button>
+   <button class="rb" id="bzoom" aria-label="Zoom page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></button>
+  </div>
+  <div class="thumbs" id="thumbs"></div>
+ </div>
+</section>
+
+<section class="band" id="combos">
+ <div class="wrap">
+  <div class="rv"><span class="kick">Bring the gang</span><h2>Super saver combos</h2><p class="lead">Every combo comes with a 200 ml soft drink.</p></div>
+  <div class="cb" id="cb"></div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap off">
+  <div class="ofc a rv"><div><span class="script" style="color:#fff">Signature offer</span><h3>Authentic chicken biryani</h3><div class="big">₹99</div><a class="btn ghost wlink" data-t="Hi Eat 'n Talk, is the ₹99 signature biryani offer available today?">Ask on WhatsApp</a></div><img src="img/biryani.jpg" alt="Chicken biryani"></div>
+  <div class="ofc b rv"><div><span class="script" style="color:#9d1c3a">Offer box</span><h3>10 pcs fried chicken</h3><div class="big">₹349</div><a class="btn ghost wlink" style="border-color:#2a120055" data-t="Hi Eat 'n Talk, I'd like to order the 10 pc fried chicken offer box (₹349).">Ask on WhatsApp</a></div><img src="img/bucket.jpg" alt="Fried chicken box"></div>
+ </div>
+</section>
+
+<section class="band" id="gallery" style="background:var(--bg2)">
+ <div class="wrap">
+  <div class="rv center"><span class="kick">Step inside</span><h2>Vines, bulbs &amp; golden murals</h2><p class="lead">A dining room built for long conversations. Tap any photo to open it.</p></div>
+  <div class="gal" id="gal"></div>
+ </div>
+</section>
+
+<section class="band" id="story">
+ <div class="wrap story">
+  <figure class="photo rv"><img id="par" src="gal/g07.jpg" alt="Counter with the lion mural"></figure>
+  <div class="rv">
+   <span class="kick">Our story</span>
+   <h2>A place to eat well and talk long</h2>
+   <p class="lead">Eat 'n Talk is a multi-cuisine restaurant built on one promise: chicken fried fresh every single day. Golden leaf murals, private booths and a menu that runs from Korean wings to Arabian Al-Faham make it the spot to linger with friends and family.</p>
+   <div class="feats">
+    <div class="feat"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c3 4 6 6 6 11a6 6 0 0 1-12 0c0-5 3-7 6-11z"/></svg></div><b>Fried fresh daily</b><span>Never yesterday's batch</span></div>
+    <div class="feat"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg></div><b>100% halal</b><span>Halal meat only</span></div>
+    <div class="feat"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><b>Multi-cuisine</b><span>Korean, Arabian, Indian, Italian</span></div>
+    <div class="feat"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 7V5h10v2"/></svg></div><b>Private booths</b><span>For family &amp; friends</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="enquiry" style="background:linear-gradient(180deg,var(--bg),var(--bg2))">
+ <div class="wrap">
+  <div class="rv"><span class="kick">Talk to us</span><h2>Enquire on WhatsApp</h2><p class="lead">Table bookings, birthday parties, bulk orders or franchise questions. Your message opens in WhatsApp, ready to send.</p></div>
+  <div class="enq">
+   <div class="vc rv">
+    <h3>Chat directly</h3>
+    <a class="wcard wlink" data-n="919959480189" data-t="Hi Eat 'n Talk, I have an enquiry." target="_blank" rel="noopener"><span class="wi"><svg width="26" height="26"><use href="#wa"/></svg></span><span><b>99594 80189</b><small>Orders, bookings &amp; franchise</small></span></a>
+    <a class="wcard wlink" data-n="919440435601" data-t="Hi Eat 'n Talk, I have an enquiry." target="_blank" rel="noopener"><span class="wi"><svg width="26" height="26"><use href="#wa"/></svg></span><span><b>94404 35601</b><small>Orders &amp; enquiries</small></span></a>
+    <p class="calls">Prefer a call? <a href="tel:+919959480189">99594 80189</a> · <a href="tel:+919440435601">94404 35601</a></p>
+   </div>
+   <form class="vc rv" id="ef" novalidate>
+    <h3>Send an enquiry</h3>
+    <div class="two">
+     <label>Your name<input id="fn" autocomplete="name" placeholder="Your name"></label>
+     <label>Enquiry for<select id="ft"><option>Table booking</option><option>Birthday / party order</option><option>Bulk order</option><option>Franchise enquiry</option><option>Feedback</option><option>Something else</option></select></label>
+    </div>
+    <div class="two">
+     <label>Date<input id="fd" type="date"></label>
+     <label>Guests<input id="fg" type="number" min="1" inputmode="numeric" placeholder="e.g. 6"></label>
+    </div>
+    <label>Message<textarea id="fm" placeholder="Tell us what you need…"></textarea></label>
+    <a class="btn wa" id="fsend" href="#" target="_blank" rel="noopener"><svg class="wai"><use href="#wa"/></svg>Send on WhatsApp</a>
+    <p class="note">Opens WhatsApp to 99594 80189 with your message filled in.</p>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="visit">
+ <div class="wrap">
+  <div class="rv"><span class="kick">Come say hi</span><h2>Find an Eat 'n Talk near you</h2></div>
+  <div class="visit">
+   <div class="vc rv">
+    <h3>Our locations</h3>
+    <div class="locs">
+     <div><h4>Andhra Pradesh</h4><ul><li><i class="pin"></i>Madanapalli</li><li><i class="pin"></i>Gurramkonda</li><li><i class="pin"></i>Punganur</li><li><i class="pin"></i>Kalikiri</li></ul></div>
+     <div><h4>Karnataka</h4><ul><li><i class="pin"></i>Mulbagal</li><li><i class="pin"></i>Govindpura</li><li><i class="pin"></i>Vijay Nagar</li></ul></div>
+    </div>
+   </div>
+   <div class="vc rv">
+    <h3>Open daily</h3>
+    <div class="hrs">11 AM – 11 PM</div>
+    <div class="ln" style="margin-top:12px"><span>Phone</span><b>99594 80189 · 94404 35601</b></div>
+    <div class="ln"><span>Franchise &amp; feedback</span><b>eatntalk.co.in</b></div>
+    <div class="apps"><span class="app sw">Swiggy</span><span class="app zo">Zomato</span></div>
+    <p class="note" style="margin-top:10px">Order online: search “Eat 'n Talk” on Swiggy or Zomato.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap ft">
+  <a href="#top" class="logo brand"><img src="img/logo.jpg" alt=""><span>Eat 'n Talk</span></a>
+  <small>Eat 'n Talk Multi Cuisine Restaurant Pvt Ltd · Demo website. Prices from the in-store menu.</small>
+ </div>
+</footer>
+
+<a class="fab wlink" data-t="Hi Eat 'n Talk, I have an enquiry." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg><use href="#wa"/></svg><span>Chat with us</span></a>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+ <button class="x" id="lbx" aria-label="Close">×</button>
+ <button class="x pv" id="lbp" aria-label="Previous">‹</button>
+ <img id="lbi" alt="">
+ <button class="x nx" id="lbn" aria-label="Next">›</button>
+ <p id="lbc"></p>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const WA='919959480189',wa=(t,n=WA)=>`https://wa.me/${n}?text=${encodeURIComponent(t)}`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// decor
+$('#bulbs').innerHTML=Array.from({length:14},(_,i)=>`<i class="bulb" style="left:${4+i*7}%;height:${34+Math.sin(i*1.3)*24+24}px;animation-delay:${-i*.4}s"></i>`).join('');
+$('#leaves').innerHTML=Array.from({length:12},(_,i)=>`<svg class="leaf" style="left:${(i*8.3+3)%100}%;width:${16+i%4*6}px;height:${22+i%4*8}px;animation-duration:${11+i%5*3}s;animation-delay:${-i*1.7}s"><use href="#lf"/></svg>`).join('');
+const words=['Daily Fresh Fried Chicken','Korean Wings','Al-Faham','Authentic Biryani','Kunafa','Boba Shakes','Shawarma','100% Halal'];
+$('#track').innerHTML=[...words,...words].map(w=>`<span>${w}</span>`).join('');
+
+// specials
+const SP=[['bucket','Daily fresh fried chicken','Hand-breaded and fried crisp every day. Grab the 10-piece box.','₹349','Bestseller'],['kburger','Korean chicken burger','Sticky-sweet glaze, crunchy fillet, toasted bun.','₹179','New'],['wings','Korean chicken wings','Sesame-glazed wings with a slow chilli kick.','₹299','New'],['kunafa','Classic cheesy kunafa','Golden kataifi, molten cheese pull, pistachio crown.','₹299','Must try'],['burger','Fried chicken burger','Crisp coated fillet, slaw and lettuce on a sesame bun.','₹149',''],['biryani','Chicken biryani','Long-grain biryani with tender chicken leg pieces.','₹99','Offer']];
+$('#sp').innerHTML=SP.map(s=>`<article class="spc rv">${s[4]?`<span class="badge">${s[4]}</span>`:''}<div class="im"><img src="img/${s[0]}.jpg" alt="${esc(s[1])}" loading="lazy"></div><div class="tx"><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p><span class="price">${s[3]}</span></div></article>`).join('');
+$$('.spc').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-6px)`});c.addEventListener('mouseleave',()=>c.style.transform='')});
+
+// combos
+const CB=[['Dosti Pack',320,'n',['1 Chicken Burger','1 Classic Chicken Burger','French Fries']],['Wow Box',320,'n',['2 pcs Fried Chicken','1 Chicken Burger','French Fries']],['Super Combo',350,'n',['Chicken Shawarma Roll','1 pc Fried Chicken','Chicken Burger']],['Eat n Talk Combo',350,'n',['1 Fried Chicken Burger','1 Popcorn (small)','3 pcs Hot Wings','French Fries']],['Family Saver',370,'n',['4 pcs Fried Chicken','French Fries','2 soft drinks']],['Combo Meal',370,'n',['1 Chicken Pizza','French Fries']],['3 Idiots Pack',450,'n',['3 Chicken Burgers','3 pcs Hot Wings','French Fries','3 soft drinks']],['Veg Combo 1',380,'v',['1 Veg Pizza','Veg Nuggets','Potato Smiles']],['Veg Combo 2',260,'v',['2 Veg Burgers','Cheese Triangles','Aloo Tikki']],['Veg Combo 3',299,'v',['Paneer Burger','Veg Roll','French Fries']]];
+$('#cb').innerHTML=CB.map(c=>`<div class="cbc rv"><h3><i class="mk ${c[2]}"></i>${esc(c[0])}</h3><div class="price">₹${c[1]}</div><ul>${c[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="ask wlink" target="_blank" rel="noopener" data-t="${esc(`Hi Eat 'n Talk, I'd like to order the ${c[0]} (₹${c[1]}).`)}"><svg class="wai"><use href="#wa"/></svg>Order on WhatsApp</a></div>`).join('');
+
+// whatsapp links
+$$('.wlink').forEach(a=>{a.href=wa(a.dataset.t||'Hi Eat \'n Talk',a.dataset.n||WA);a.target='_blank';a.rel='noopener'});
+$('#navwa').href=wa("Hi Eat 'n Talk, I have an enquiry.");
+const fmsg=()=>{const v=id=>$(id).value.trim();const L=[`Hi Eat 'n Talk, enquiry: ${v('#ft')}`];
+ if(v('#fn'))L.push('Name: '+v('#fn'));if(v('#fd'))L.push('Date: '+v('#fd'));if(v('#fg'))L.push('Guests: '+v('#fg'));if(v('#fm'))L.push(v('#fm'));$('#fsend').href=wa(L.join('\n'))};
+$('#ef').addEventListener('input',fmsg);$('#ef').addEventListener('submit',e=>e.preventDefault());fmsg();
+
+// lightbox
+let LB=[],li=0;
+const lbShow=()=>{const it=LB[li];const im=$('#lbi');im.style.opacity=0;setTimeout(()=>{im.src=it.s;im.alt=it.c;im.style.opacity=1},120);$('#lbc').textContent=`${it.c} · ${li+1} / ${LB.length}`};
+const lbOpen=(list,i)=>{LB=list;li=i;lbShow();$('#lb').classList.add('open');document.body.style.overflow='hidden'};
+const lbClose=()=>{$('#lb').classList.remove('open');document.body.style.overflow=''};
+const lbStep=d=>{li=(li+d+LB.length)%LB.length;lbShow()};
+$('#lbx').onclick=lbClose;$('#lbp').onclick=()=>lbStep(-1);$('#lbn').onclick=()=>lbStep(1);
+$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')lbClose()});
+let lx=0;$('#lb').addEventListener('pointerdown',e=>lx=e.clientX);$('#lb').addEventListener('pointerup',e=>{const d=e.clientX-lx;if(Math.abs(d)>50)lbStep(d<0?1:-1)});
+
+// gallery
+const G=[['g01','Main dining hall under the vines'],['g06','Private booths and rope bulbs'],['g02','The mascot mural'],['g04','Rope-bulb grass sign'],['g07','Counter with the lion mural'],['g03','Mascot wall, up close'],['g05','Warm lights by the entrance'],['g08','Cosy booth seating'],['g10','Garden display at the counter'],['g11','Storefront at night'],['g12','Light-box sign outside']];
+const GL=G.map(g=>({s:`gal/${g[0]}.jpg`,c:g[1]}));
+$('#gal').innerHTML=G.map((g,i)=>`<figure class="gi rv" tabindex="0" data-i="${i}"><img src="gal/${g[0]}.jpg" alt="${esc(g[1])}" loading="lazy"><figcaption>${esc(g[1])}</figcaption></figure>`).join('');
+$('#gal').addEventListener('click',e=>{const f=e.target.closest('.gi');if(f)lbOpen(GL,+f.dataset.i)});
+$('#gal').addEventListener('keydown',e=>{const f=e.target.closest('.gi');if(f&&e.key==='Enter')lbOpen(GL,+f.dataset.i)});
+
+// menu book
+const PT=['Cover','New on the menu','Super saver combos','Burgers','Pizzas','Pizza feature','Non-veg bites','Veg bites','Rolls & pasta','BBQ & shawarma','Biryani & kunafa','Sandwiches & subs','Shakes & mocktails','Fried chicken & kunafa','Thank you'];
+const PG=PT.map((c,i)=>({s:`menu/p${String(i+1).padStart(2,'0')}.jpg`,c}));
+const book=$('#book'),sb=$('#stagebook');
+let mode='',cur=0,sheets=[],pg=0,busy=0;
+const face=i=>i>=0&&i<PG.length?`<img src="${PG[i].s}" alt="${esc(PG[i].c)}" ${i>2?'loading="lazy"':''}>`:`<div class="endp"><div><img src="img/logo.jpg" alt=""><span>Thank you, visit again</span></div></div>`;
+const build=()=>{const m=sb.clientWidth>=760?'spread':'single';if(m===mode){size();return}mode=m;
+ const n=mode==='spread'?Math.ceil(PG.length/2):PG.length;
+ book.className='book '+mode;
+ book.innerHTML=Array.from({length:n},(_,i)=>{const f=mode==='spread'?2*i:i,b=mode==='spread'?2*i+1:-1;return`<div class="sheet"><div class="face front">${face(f)}</div><div class="face back">${face(b)}</div></div>`}).join('');
+ sheets=[...book.children];cur=mode==='spread'?Math.ceil(pg/2):Math.min(pg,n-1);size();upd()};
+const size=()=>{const W=sb.clientWidth,H=Math.min(innerHeight*.74,760);let pw=mode==='spread'?Math.min(W/2-8,H*.72):Math.min(W-8,H*.72,520);
+ book.style.width=(mode==='spread'?pw*2:pw)+'px';book.style.height=pw/.72+'px'};
+const max=()=>mode==='spread'?sheets.length:sheets.length-1;
+const upd=()=>{const n=sheets.length;sheets.forEach((s,i)=>{const f=i<cur;s.classList.toggle('flipped',f);if(!s.classList.contains('turning'))s.style.zIndex=f?i+1:n*2-i});
+ if(mode==='spread'){book.style.transform=cur===0?'translateX(-25%)':cur===n?'translateX(25%)':'none';pg=Math.min(cur*2,PG.length-1);
+  const L=cur*2-1,R=cur*2;$('#pcount').innerHTML=cur===0?'Cover<small>Tap or swipe to open</small>':R>=PG.length?`${esc(PG[L].c)}<small>Back cover</small>`:`${esc(PG[L].c)} · ${esc(PG[R].c)}<small>Pages ${L+1}–${R+1} of ${PG.length}</small>`}
+ else{book.style.transform='none';pg=cur;$('#pcount').innerHTML=`${esc(PG[cur].c)}<small>Page ${cur+1} of ${PG.length}</small>`}
+ $('#bprev').disabled=cur===0;$('#bnext').disabled=cur===max();
+ $$('#thumbs button').forEach((b,i)=>{const on=mode==='spread'?(i===cur*2||i===cur*2-1):i===cur;b.classList.toggle('on',on)});
+ const t=$$('#thumbs button')[pg];if(t)t.parentElement.scrollTo({left:t.offsetLeft-t.parentElement.clientWidth/2+32,behavior:'smooth'})};
+const turn=d=>{const to=cur+d;if(to<0||to>max())return false;const s=sheets[d>0?cur:cur-1];s.classList.add('turning');s.style.zIndex=999;cur=to;upd();
+ setTimeout(()=>{s.classList.remove('turning');upd()},1100);return true};
+const go=t=>{t=Math.max(0,Math.min(max(),t));if(t===cur)return;const d=t>cur?1:-1;let k=0;const step=()=>{if(cur===t)return;turn(d);if(++k<40)setTimeout(step,140)};step()};
+$('#thumbs').innerHTML=PG.map((p,i)=>`<button aria-label="${esc(p.c)}" data-i="${i}"><img src="${p.s}" alt="" loading="lazy"></button>`).join('');
+$('#thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;go(mode==='spread'?Math.ceil(i/2):i)});
+$('#bprev').onclick=()=>turn(-1);$('#bnext').onclick=()=>turn(1);
+$('#bzoom').onclick=()=>lbOpen(PG,mode==='spread'&&cur>0&&cur*2>=PG.length?PG.length-1:pg);
+let sx=0,sy=0;
+sb.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
+sb.addEventListener('pointerup',e=>{const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){turn(dx<0?1:-1);return}
+ if(Math.abs(dx)<8&&Math.abs(dy)<8&&e.target.closest('.book')){const r=book.getBoundingClientRect();turn(e.clientX>r.left+r.width/2?1:-1)}});
+let inView=false;new IntersectionObserver(es=>inView=es[0].isIntersecting,{threshold:.3}).observe(sb);
+addEventListener('keydown',e=>{if($('#lb').classList.contains('open')){if(e.key==='Escape')lbClose();if(e.key==='ArrowRight')lbStep(1);if(e.key==='ArrowLeft')lbStep(-1);return}
+ if(inView&&e.key==='ArrowRight')turn(1);if(inView&&e.key==='ArrowLeft')turn(-1)});
+const ro=new ResizeObserver(()=>build());ro.observe(sb);build();
+
+// nav + parallax
+$('#burger').onclick=()=>$('#links').classList.toggle('open');
+$$('#links a').forEach(a=>a.onclick=()=>$('#links').classList.remove('open'));
+const onScroll=()=>{$('#nav').classList.toggle('solid',scrollY>40);const p=$('#par'),r=p.parentElement.getBoundingClientRect();p.style.transform=`scale(1.15) translateY(${(r.top+r.height/2-innerHeight/2)*-.06}px)`};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+
+const count=()=>$$('[data-n]').forEach(b=>{const n=+b.dataset.n,t0=performance.now();const s=t=>{const k=Math.min(1,(t-t0)/1400);b.textContent=Math.round(n*(1-Math.pow(1-k,3)))+(k===1&&b.dataset.s?b.dataset.s:'');if(k<1)requestAnimationFrame(s)};requestAnimationFrame(s)});
+
+// loader
+let p=0;const tick=setInterval(()=>{p=Math.min(100,p+Math.random()*14+4);$('#bar').style.width=p+'%';$('#pct').textContent=(p<45?'Firing up the fryers… ':p<85?'Plating the biryani… ':'Ready to serve! ')+Math.round(p)+'%';
+ if(p>=100){clearInterval(tick);setTimeout(()=>{$('#loader').classList.add('done');document.body.classList.remove('lock');document.body.classList.add('go');setTimeout(count,900);setTimeout(()=>$('#loader').remove(),1200)},350)}},120);
+}
+</script>
+</body>
+</html>
