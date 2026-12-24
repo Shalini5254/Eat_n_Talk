@@ -46,10 +46,6 @@ cd Eat_n_Talk
 
 Open `index.html` in your web browser.
 
-## 📸 Screenshots
-
-Add screenshots of your project here to showcase its design and functionality.
-
 ## 👩‍💻 Author
 
 **Shalini Thambutuku**
